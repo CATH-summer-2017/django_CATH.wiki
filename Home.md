@@ -10,4 +10,4 @@ See **codes/** for ongoing python codes related to domchop.
 
 #### CATH workflow
 ![CATH pipeline flowchart](http://update.cathdb.info/images/flow_stage_diagram.jpg) 
-![](../tree/master/doc/imgs/20170627-111952.png)
+![](tree/master/doc/imgs/20170627-111952.png)
