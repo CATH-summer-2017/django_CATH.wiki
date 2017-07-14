@@ -13,20 +13,22 @@ Most of my coding efforts were, however, devoted to another filtering approach p
 
 <!-- ![1a02F00_nDOPE](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_nDOPE2.png) -->
 <!-- ![1a02F00_hydro](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_hydro2.png) -->
-<img src="https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_nDOPE2.png" width="300"/>
-<img src="https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_hydro2.png" width="300"/>
-
+<img src="https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_nDOPE2.png" width="350"/>
+<img src="https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_hydro2.png" width="350"/>
+Colored 1a02F00 (left:nDOPE, right:hydrophobicity) nDOPE=
 <!-- ![1favA00_nDOPE](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1favA00_nDOPE.png)
 ![1favA00_hydro](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1favA00_hydro.png)
  -->
-<img src="https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1favA00_nDOPE.png" width="300"/>
-<img src="https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1favA00_hydro.png" width="300"/>
+<img src="https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1favA00_nDOPE.png" width="350"/>
+<img src="https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1favA00_hydro.png" width="350"/>
+Colored 1favA00 (left:nDOPE, right:hydrophobicity)
+
 
 Another important issue in visualising dataset huge as CATH is to have a good browser. At the start of the nDOPE project, I hacked up a python script that takes in an PDB and return a nDOPE score. The (structure, nDOPE) tuple is then stored in a flat file. I then easily flagged up structures with high nDOPE. However, in order to make sense of the observed nDOPE scores, I had to retrieve the structural information according to the domain_id and need to open different pages at different url. These labours were all simplified when I hacked up a webpage with embedded molecular viewer and meta information using Django, which enabled rapid browsing of multiple entries and displaying superfamily-level statistics. The data browser is useful in reducing the repetitive labour and allowing the user to focus on the critical thinking side. What's more, with superfamily level statistics, we can now test hypotheses on superfamily level, averaging noises from individual structures. In essence, a data browser enables efficient reproducibility, by building up a pipeline and set of routines. 
 
-![browser1](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/browser_1_20_5_170.svg)
-![browser2](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/browser_1a02F00.svg)
-![browser3](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/browser_1favA00.svg)
+![browser1](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/browser_1_20_5_170.png)
+![browser2](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/browser_1a02F00.png)
+![browser3](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/browser_1favA00.png)
 
 From this point, there is still plenty of space for thought: 
 1. How should we utilise the nDOPised information to verify the homogeneity of a superfamily and flag potential outliers? Or could we use it to filter for potential remote homologies?
