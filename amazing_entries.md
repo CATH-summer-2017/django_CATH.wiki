@@ -17,3 +17,18 @@
 |5cqrA|w|Compelx structute. Not sure how to chop it. RSSAs scores are pretty low.|
 |5cqsD|c|This might be a signle domain but I am not sure|
 |5cusB|w|Not sure if this should be chopped.|
+
+|##Feng|||
+|4ztcA|r |Cathedral proposes an N-terminal structural tail is part of domian2, though topologically discontinuous|
+|5a22A|c |Cryo_EM, no sensible auto-result, *please add ECOD chopping.|
+|4ug4D|r,bp |Peripheral helixes *Check with nDOPE|
+|4zzhA|r|not sure about proposed domain 1, might be too small and unpacked|
+|4zphB|w|incorrect rendering, 2 hits to a single template|
+|4zsxA|bp|Artificial fusion linker produced a partial Cathedral match! Checking literature.|
+|2n53A|r|Better alternative PDB structure available.|
+|5c9iA|r|Two manual proposal. Refer to 1C9P.|
+|5ccbB|r|should we COAF insertion? should we include separate fragment?|
+|5c76C|l|check the MCD helixes|
+|4qvgC|r|CC result show extension at C-terminal. Not sure whether to COAF.|
+|4ze0A |r  |Based on Cathedral Domain 1 (transmembrane region) was removed. Changed the boundaries of Domain 2 (COAF)|
+|4ui9X|c |Super-helix structure that is difficult to chop into domains. ECOD considers it to be single domain|
