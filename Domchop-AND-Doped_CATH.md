@@ -11,7 +11,7 @@ During the practice of manual curation (Domchop) , we realise the complexity of 
 
 Most of my coding efforts were, however, devoted to another filtering approach proposed by Dr.Natalie Dawson. The hypothesis is that normalised DOPE (Discrete Optimized Protein Energy), also known as nDOPE or zDOPE, should predict the protein-likeness of any given molecular structure, and flag up unpacked structures (destined to be easy cases) as less protein-like (higher nDOPE). Although I have been able to borrow existing modules from Modeller to calculate nDOPE for a given PDB structure, the output seems insensible in some cases: A single helix can have very low nDOPE, and well-packed structure sometimes give high nDOPE. On a closer inspection, we collected residue-specific nDOPE scores and found that nDOPE penalises exposed hydrophobic residues but not charged residues. The reason for two apparently similar structures to have different nDOPE scores is that the cartoon representation does not contain the hyrdophobicity information any more. Thus I suggest Domchop to color protein in nDOPE score or hydrophobicity score. We can also explore the possibility of using DOPE energy predict the assigned fold class to prevent spurious assignment. 
 
-![1a02F00_nDOPE](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_nDOPE2.png)
+![1a02F00_nDOPE](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_nDOPE2.png=250x)
 ![1a02F00_hydro](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_hydro2.png)
 
 ![1favA00_nDOPE](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1favA00_nDOPE.png)
