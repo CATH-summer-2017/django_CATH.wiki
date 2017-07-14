@@ -17,7 +17,6 @@
 |5cqrA|w|Compelx structute. Not sure how to chop it. RSSAs scores are pretty low.|
 |5cqsD|c|This might be a signle domain but I am not sure|
 |5cusB|w|Not sure if this should be chopped.|
-
 |##Feng|||
 |4ztcA|r |Cathedral proposes an N-terminal structural tail is part of domian2, though topologically discontinuous|
 |5a22A|c |Cryo_EM, no sensible auto-result, *please add ECOD chopping.|
