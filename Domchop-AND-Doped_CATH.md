@@ -15,12 +15,14 @@ Most of my coding efforts were, however, devoted to another filtering approach p
 <!-- ![1a02F00_hydro](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_hydro2.png) -->
 <img src="https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_nDOPE2.png" width="350"/>
 <img src="https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_hydro2.png" width="350"/>
+
 Colored 1a02F00 (left:nDOPE, right:hydrophobicity) nDOPE=
 <!-- ![1favA00_nDOPE](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1favA00_nDOPE.png)
 ![1favA00_hydro](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1favA00_hydro.png)
  -->
 <img src="https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1favA00_nDOPE.png" width="350"/>
 <img src="https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1favA00_hydro.png" width="350"/>
+
 Colored 1favA00 (left:nDOPE, right:hydrophobicity)
 
 
