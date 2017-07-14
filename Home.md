@@ -3,7 +3,7 @@ DomChop is a semi-automated step in CATH workflow that automatically processes n
 
 This repository documents the activity of 2017 summer students in Orengo's group.
 
-See **ama_entries.log** for ambiguous/amazing entries.
+See [**amazing_entries**](./amazing_entries) for ambiguous/amazing entries.
 [Acornyms (CATH_trac, internal)](http://trac.cathdb.info/projects/cath/wiki/DomChop) 
 
 See **codes/** for ongoing python codes related to domchop.
