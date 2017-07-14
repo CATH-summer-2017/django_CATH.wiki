@@ -11,17 +11,17 @@ During the practice of manual curation (Domchop) , we realise the complexity of 
 
 Most of my coding efforts were, however, devoted to another filtering approach proposed by Dr.Natalie Dawson. The hypothesis is that normalised DOPE (Discrete Optimized Protein Energy), also known as nDOPE or zDOPE, should predict the protein-likeness of any given molecular structure, and flag up unpacked structures (destined to be easy cases) as less protein-like (higher nDOPE). Although I have been able to borrow existing modules from Modeller to calculate nDOPE for a given PDB structure, the output seems insensible in some cases: A single helix can have very low nDOPE, and well-packed structure sometimes give high nDOPE. On a closer inspection, we collected residue-specific nDOPE scores and found that nDOPE penalises exposed hydrophobic residues but not charged residues. The reason for two apparently similar structures to have different nDOPE scores is that the cartoon representation does not contain the hyrdophobicity information any more. Thus I suggest Domchop to color protein in nDOPE score or hydrophobicity score. We can also explore the possibility of using DOPE energy predict the assigned fold class to prevent spurious assignment. 
 
-![1a02F00_nDOPE](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_nDOPE2.png =400x)
-![1a02F00_hydro](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1a02F00_hydro2.png =400x)
+![1a02F00_nDOPE](./blob/master/doc/imgs/1a02F00_nDOPE2.png =400x)
+![1a02F00_hydro](./blob/master/doc/imgs/1a02F00_hydro2.png =400x)
 
-![1favA00_nDOPE](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1favA00_nDOPE.png =400x)
-![1favA00_hydro](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/1favA00_hydro.png =400x)
+![1favA00_nDOPE](./blob/master/doc/imgs/1favA00_nDOPE.png =400x)
+![1favA00_hydro](./blob/master/doc/imgs/1favA00_hydro.png =400x)
 
 Another important issue in visualising dataset huge as CATH is to have a good browser. At the start of the nDOPE project, I hacked up a python script that takes in an PDB and return a nDOPE score. The (structure, nDOPE) tuple is then stored in a flat file. I then easily flagged up structures with high nDOPE. However, in order to make sense of the observed nDOPE scores, I had to retrieve the structural information according to the domain_id and need to open different pages at different url. These labours were all simplified when I hacked up a webpage with embedded molecular viewer and meta information using Django, which enabled rapid browsing of multiple entries and displaying superfamily-level statistics. The data browser is useful in reducing the repetitive labour and allowing the user to focus on the critical thinking side. What's more, with superfamily level statistics, we can now test hypotheses on superfamily level, averaging noises from individual structures. In essence, a data browser enables efficient reproducibility, by building up a pipeline and set of routines. 
 
-![browser1](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/browser_1_20_5_170.svg)
-![browser2](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/browser_1a02F00.svg)
-![browser3](https://github.com/CATH-summer-2017/domchop/blob/master/doc/imgs/browser_1favA00.svg)
+![browser1](./blob/master/doc/imgs/browser_1_20_5_170.svg)
+![browser2](./blob/master/doc/imgs/browser_1a02F00.svg)
+![browser3](./blob/master/doc/imgs/browser_1favA00.svg)
 
 From this point, there is still plenty of space for thought: 
 1. How should we utilise the nDOPised information to verify the homogeneity of a superfamily and flag potential outliers? Or could we use it to filter for potential remote homologies?
