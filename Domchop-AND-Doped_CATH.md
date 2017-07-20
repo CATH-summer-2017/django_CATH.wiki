@@ -65,9 +65,11 @@ Left: 2je6I02: nDOPE= -0.153; Right:4aimA04, nDOPE= 1.223
 
 We then need to setup a hypothesis on this basis. Whether Evolutionary-related structures should have similar packing will be a point of discussion. Obviously, if the core is conserved over evolution, it will result in a stringent constraint on DOPE. However, if the conservation is in a sheet or non packed structures, additional thoughts are required. Nevertheless, a bad nDOPE frequently means that the structure is incomplete and missing its interaction partner, be it protein, small molecules, ion or other molecules.
 
+Notes on 20 July 2017 : Lets abandon nDOPE and adopt DOPE
 
-Notes on 20 July 2017
+During my exploration of Modeller, it occurs that nDOPE does not correspond to human intuition about the extent of packing. It seems good nDOPE score does not necessitate a well packed structure, or vice versa. Another observation resulted from refining 4aimA04 using the suite from the group who invented RaptorX. The refined structure has a lot lower nDOPE, yet structurally indistinguishable from the unrefined model. On a closer inspection, it seems the DOPE score is related to the number of non-bonded interaction ( the DOPE score is basically summing the energy of these NB-interaction), and exhibits a seemingly linear relationship. 
 
-During my exploration of Modeller, it occurs that nDOPE does not correspond to human intuition about the extent of packing. Instead, I tried to extract unnormalised raw DOPE score using regex. Another observation resulted from refining 4aimA04 using the suite from the group who invented RaptorX. The refined structure has a lot lower nDOPE, yet structurally indistinguishable from the unrefined model. On a closer inspection, it seems the DOPE score is related to the number of non-bonded interaction ( the DOPE score is basically summing the energy of these NB-interaction), and exhibits a seemingly linear relationship. This hypothesis was tested, and the linearity is generally true, with frequent outliers. However these outliers still don't correspond well with human intuition. 
+Thus, I tried to extract unnormalised raw DOPE score using regex. The hypothesis was tested, and the linearity is generally true, with frequent outliers. However these outliers still don't correspond well with human intuition. 
 
 I then went on testing correlation between sequence length and NB-pair, with the hope that packed structures should contain more interacting pairs. In preliminary tests, this is generally true, and I hope to formalise this observation in more detail, by converting the observation into a log-transformed likelihood. However, whether these points are normally distributed, requires further inspection.
+
