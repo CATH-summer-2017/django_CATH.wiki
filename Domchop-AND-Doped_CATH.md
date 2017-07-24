@@ -75,3 +75,20 @@ During my exploration of Modeller, it occurs that nDOPE does not correspond to h
 Thus, I tried to extract unnormalised raw DOPE score using regex. The hypothesis was tested, and the linearity is generally true, with frequent outliers. However these outliers still don't correspond well with human intuition. 
 
 I then went on testing correlation between sequence length and NB-pair, with the hope that packed structures should contain more interacting pairs. In preliminary tests, this is generally true, and I hope to formalise this observation in more detail, by converting the observation into a log-transformed likelihood. However, whether these points are normally distributed, requires further inspection.
+
+-----
+Notes on 24 July 2017
+
+Maybe I should write about how to visualise a customised temperature factor on PyMol
+
+Today's task is to finish the embedded interactive scatter plot.
+
+I am also having problem connecting to the samba-shared printer (printer.ucl.ac.uk). 
+
+Managed to calculate scatterplot on-the-fly and embed it with a dynamic tooltip. Wasn't as easy as expected. Had issues with json parsing and variable evaluation with Django template. That is, I am forced to pass the json as a string to the template, but Django auto-escaped it, made it very hard for me to debug. After turning off autoescaping, I managed to call a JSON parser in javascript-side and parse the string back into json. It seems this approach may be susceptible to javascript injection (see this [thread](https://stackoverflow.com/questions/298772/django-template-variables-and-javascript)), but for now I do not understand its implications. 
+
+Apart from these issues, it seems matplotlib and mpld3 broke oftenly if repeatedly called. This symptom is not well documented yet.
+
+It is also desirable to pre-calculate the data for scatterplot, but how this should be managed on the database side remains a problem. Maybe I should create a separate database to collect individual statistics
+
+The outlier detection is currently on a per-structure basis. We might want to calculate meta-statistics for ranking the purity of superfamily collection for easier navigation. This should be a statistics based on joint distribution of (domain_length,nbpair_count)
