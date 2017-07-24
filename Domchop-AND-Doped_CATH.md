@@ -63,6 +63,8 @@ It is evident that 4aimA04 has a less packed centre with less hydrophobic intera
 
 Left: 2je6I02: nDOPE= -0.153; Right:4aimA04, nDOPE= 1.223
 
+Another similar case is [3j81k03](http://www.cathdb.info/version/current/domain/3j81k03/), with an nDOPE=1.918.
+
 We then need to setup a hypothesis on this basis. Whether Evolutionary-related structures should have similar packing will be a point of discussion. Obviously, if the core is conserved over evolution, it will result in a stringent constraint on DOPE. However, if the conservation is in a sheet or non packed structures, additional thoughts are required. Nevertheless, a bad nDOPE frequently means that the structure is incomplete and missing its interaction partner, be it protein, small molecules, ion or other molecules.
 
 -----
@@ -73,4 +75,3 @@ During my exploration of Modeller, it occurs that nDOPE does not correspond to h
 Thus, I tried to extract unnormalised raw DOPE score using regex. The hypothesis was tested, and the linearity is generally true, with frequent outliers. However these outliers still don't correspond well with human intuition. 
 
 I then went on testing correlation between sequence length and NB-pair, with the hope that packed structures should contain more interacting pairs. In preliminary tests, this is generally true, and I hope to formalise this observation in more detail, by converting the observation into a log-transformed likelihood. However, whether these points are normally distributed, requires further inspection.
-
