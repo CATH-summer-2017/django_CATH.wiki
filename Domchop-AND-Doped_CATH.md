@@ -5,7 +5,7 @@
 * [Notes 24 July](#July-24)
 
 <a name="InterimReport" />
-
+-----
 ### Interim Report:
 
 Introduction:
@@ -51,9 +51,8 @@ From this point, there is still plenty of space for thought:
 5. In the light that nDOPE forcefield includes information about hydrophobicity, should we try a different forcefield that suits better our purpose of filtering out unpacked structure? Or should we accept the fact that hydrophilic residues could stay unpacked anyway? Another idea would be using surface-area:volume ratio to identify structure with weird geometry. 
 
 
------
 <a name="July-19" />
-
+-----
 #### Note 19 July 2017
 
 The case study of 4aimA04 has been an important proxy to elucidate the property of nDOPE. Specifically, nDOPE heavily penalises exposed hydrophobic and preferred a packed hydrophobic core.  In detail, 4aimA04 appear to be well-packed based on picturing of its secondary elements, however mysteriously got a very bad/positive nDOPE
@@ -87,9 +86,8 @@ Thus, I tried to extract unnormalised raw DOPE score using regex. The hypothesis
 
 I then went on testing correlation between sequence length and NB-pair, with the hope that packed structures should contain more interacting pairs. In preliminary tests, this is generally true, and I hope to formalise this observation in more detail, by converting the observation into a log-transformed likelihood. However, whether these points are normally distributed, requires further inspection.
 
------
 <a name="July-24" />
-
+-----
 #### Notes on 24 July 2017: 
 
 Maybe I should write about how to visualise a customised temperature factor on PyMol
