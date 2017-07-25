@@ -89,8 +89,8 @@ Thus, I tried to extract unnormalised raw DOPE score using regex. The hypothesis
 I then went on testing correlation between sequence length and NB-pair, with the hope that packed structures should contain more interacting pairs. In preliminary tests, this is generally true, and I hope to formalise this observation in more detail, by converting the observation into a log-transformed likelihood. However, whether these points are normally distributed, requires further inspection.
 
 <a name="July-24" />
------
 
+-----
 #### Notes on 24 July 2017: 
 
 Maybe I should write about how to visualise a customised temperature factor on PyMol
