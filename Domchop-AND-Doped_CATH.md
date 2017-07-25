@@ -92,3 +92,7 @@ Apart from these issues, it seems matplotlib and mpld3 broke oftenly if repeated
 It is also desirable to pre-calculate the data for scatterplot, but how this should be managed on the database side remains a problem. Maybe I should create a separate database to collect individual statistics
 
 The outlier detection is currently on a per-structure basis. We might want to calculate meta-statistics for ranking the purity of superfamily collection for easier navigation. This should be a statistics based on joint distribution of (domain_length,nbpair_count)
+
+To do: 
+	* run this routine over production version of CATH.
+	* Devise tests for scatterplot
