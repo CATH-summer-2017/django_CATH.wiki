@@ -51,9 +51,9 @@ From this point, there is still plenty of space for thought:
 
 
 -----
-<a name="July-19" />
+<a name="July-19">
 #### Note 19 July 2017 
-
+</a>
 The case study of 4aimA04 has been an important proxy to elucidate the property of nDOPE. Specifically, nDOPE heavily penalises exposed hydrophobic and preferred a packed hydrophobic core.  In detail, 4aimA04 appear to be well-packed based on picturing of its secondary elements, however mysteriously got a very bad/positive nDOPE
 
 <img src="./imgs/2je6I02_4aim04_overlap.png" width="330"/>
