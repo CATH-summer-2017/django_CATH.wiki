@@ -1,3 +1,5 @@
+<a name="top" />
+
 # Table of Conetents
 * [Interim Report](#InterimReport)
 * [Notes 19 July](#July-19)
@@ -8,6 +10,7 @@
 
 -----
 ### Interim Report:
+[top](#top)
 
 Introduction:
 Doped_CATH is a data browser aiming to provide rapid prototyping of data browsing. 
@@ -55,7 +58,8 @@ From this point, there is still plenty of space for thought:
 <a name="July-19" />
 
 -----
-#### Note 19 July 2017
+#### Note 19 July 2017 
+[top](#top)
 
 The case study of 4aimA04 has been an important proxy to elucidate the property of nDOPE. Specifically, nDOPE heavily penalises exposed hydrophobic and preferred a packed hydrophobic core.  In detail, 4aimA04 appear to be well-packed based on picturing of its secondary elements, however mysteriously got a very bad/positive nDOPE
 
@@ -82,6 +86,7 @@ We then need to setup a hypothesis on this basis. Whether Evolutionary-related s
 
 -----
 #### Notes on 20 July 2017 : Lets abandon nDOPE and adopt DOPE
+[top](#top)
 
 During my exploration of Modeller, it occurs that nDOPE does not correspond to human intuition about the extent of packing. It seems good nDOPE score does not necessitate a well packed structure, or vice versa. Another observation resulted from refining 4aimA04 using the suite from the group who invented RaptorX. The refined structure has a lot lower nDOPE, yet structurally indistinguishable from the unrefined model. On a closer inspection, it seems the DOPE score is related to the number of non-bonded interaction ( the DOPE score is basically summing the energy of these NB-interaction), and exhibits a seemingly linear relationship. 
 
@@ -93,6 +98,7 @@ I then went on testing correlation between sequence length and NB-pair, with the
 
 -----
 #### Notes on 24 July 2017: 
+[top](#top)
 
 Maybe I should write about how to visualise a customised temperature factor on PyMol
 
