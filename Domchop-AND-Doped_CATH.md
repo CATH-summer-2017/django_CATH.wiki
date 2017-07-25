@@ -93,6 +93,8 @@ It is also desirable to pre-calculate the data for scatterplot, but how this sho
 
 The outlier detection is currently on a per-structure basis. We might want to calculate meta-statistics for ranking the purity of superfamily collection for easier navigation. This should be a statistics based on joint distribution of (domain_length,nbpair_count)
 
-To do: 
+* To do: 
 	* run this routine over production version of CATH.
 	* Devise tests for scatterplot
+	* Document the methodology
+	* Modularise the scatter-plot functionality.
