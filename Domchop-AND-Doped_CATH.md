@@ -1,6 +1,6 @@
 # Table of Conetents
 * [Interim Report](#InterimReport)
-###Interim Report:
+### Interim Report:
 
 Introduction:
 Doped_CATH is a data browser aiming to provide rapid prototyping of data browsing. 
