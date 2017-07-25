@@ -3,7 +3,7 @@
 # Table of Conetents
 * [Interim Report](#InterimReport)
 * [Notes 19 July](#July-19)
-* [Notes 20 July](#July-20)
+* [Notes 20 July: Lets abandon nDOPE and adopt DOPE](#July-20)
 * [Notes 24 July](#July-24)
 
 <a name="InterimReport" />
