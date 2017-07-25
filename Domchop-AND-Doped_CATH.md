@@ -128,10 +128,9 @@ The outlier detection is currently on a per-structure basis. We might want to ca
 
 1. Fixed R-squared issue: 
 	the outputed covariance from `np.polyfit( xs,ys, 1,cov = True)` seems different from the covariance matrix of the raw sample , producecd by `np.cov(xs,ys)`. Use of the latter results in a more intuitive statistics that better describes the shape of the joint distribution.
-2. What is the best data I/O routine for my database?:
-	I am thinking about creating temporary table for experimental statistics. There are two types of stats ATM: 
+2. What is the best data I/O routine for my database?:<br/>	I am thinking about creating temporary table for experimental statistics. There are two types of stats ATM: 
 	a. Structure based: that is, resulted from a PDB corresponding to a domain_id.
 	b. Superfamily based: that is, meta-stats such as R_squared of the joint distribution of (seq_length , nbpair_count)
-	Obviously it is very painful to make a full calculation when you are just experimenting with different receipes for your statistics, when you would need a framework as flexible as possible, and adjust to see whether the output is consistent and useful. 
-	<br />
-	Once the experiment is finihsed, one would like to integrate this new statistics into the original database. This is best done without changing the original hierarchial database to prevent possible contamination. By keeping statistics to its own table, we can separate the storage of statistics from the storage of hierarchial relations.
+Obviously it is very painful to make a full calculation when you are just experimenting with different receipes for your statistics, when you would need a framework as flexible as possible, and adjust to see whether the output is consistent and useful. 
+<br />
+Once the experiment is finihsed, one would like to integrate this new statistics into the original database. This is best done without changing the original hierarchial database to prevent possible contamination. By keeping statistics to its own table, we can separate the storage of statistics from the storage of hierarchial relations.
