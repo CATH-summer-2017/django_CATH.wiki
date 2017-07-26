@@ -5,6 +5,8 @@
 * [Notes 19 July](#July-19)
 * [Notes 20 July: Lets abandon nDOPE and adopt DOPE](#July-20)
 * [Notes 24 July](#July-24)
+* [Notes 25 July](#July-25)
+
 
 <a name="InterimReport" />
 
@@ -129,8 +131,10 @@ The outlier detection is currently on a per-structure basis. We might want to ca
 1. Fixed R-squared issue: 
 	the outputed covariance from `np.polyfit( xs,ys, 1,cov = True)` seems different from the covariance matrix of the raw sample , producecd by `np.cov(xs,ys)`. Use of the latter results in a more intuitive statistics that better describes the shape of the joint distribution.
 2. What is the best data I/O routine for my database?:<br/>	I am thinking about creating temporary table for experimental statistics. There are two types of stats ATM: 
-	1. Structure based: that is, resulted from a PDB corresponding to a domain_id.
-	1. Superfamily based: that is, meta-stats such as R_squared of the joint distribution of (seq_length , nbpair_count)
-Obviously it is very painful to make a full calculation when you are just experimenting with different receipes for your statistics, when you would need a framework as flexible as possible, and adjust to see whether the output is consistent and useful. 
-<br />
-Once the experiment is finihsed, one would like to integrate this new statistics into the original database. This is best done without changing the original hierarchial database to prevent possible contamination. By keeping statistics to its own table, we can separate the storage of statistics from the storage of hierarchial relations.
+	1. Structure-based: that is, resulted from a PDB corresponding to a domain_id.
+	1. Superfamily-based: that is, meta-stats such as R_squared of the joint distribution of (seq_length , nbpair_count)
+Obviously it is very painful to make a full calculation when you are just experimenting with different receipes for your statistics, when you would need a framework as flexible as possible, and adjust to see whether the output is consistent and useful. <br />
+Once the experiment is finihsed, one would like to integrate this new statistics into the original database. This is best done without changing the original hierarchial database to prevent possible contamination. By keeping statistics to its own table, we can separate the storage of statistics from the storage of hierarchial relations.<br/>
+Strictly speaking, these "stats" only store secondary data derived from structure or superfamily, thus are more like a "cache" than some actual relation. Nevertheless, it seems a plausible way to implement a backend cache system.
+3. Actual implementation: <br/>
+First we need a function that generates a statistics based on a input object (a node or a domain). Associate the stat with a name like "nbpair_count" or "domain_length".
