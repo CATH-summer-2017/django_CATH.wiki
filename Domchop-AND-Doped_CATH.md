@@ -20,10 +20,41 @@ Doped_CATH is a data browser aiming to provide rapid prototyping of data browsin
 #### Domchop:
 One of the major functionality of CATH is to chop newly acquired structures into separated domains to which an evolutionary relation may be assigned. This process is not yet fully automated due to the absence of an algorithmic definition of domain and the inherent subjectivity in structural domain. Nevertheless, manual curation has been very useful in making decisions for tricky cases where existing algorithms become unreliable. The manual curation process is implented on a perl-based platform called "Domchop"
 
-#### Report:
-During the practice of manual curation (Domchop) , we realise the complexity of the chopping varies from case to case. In some cases the structure is completely unpacked (example needed) which supposedly can be rapidly detected using simple algorithms. Whereas in difficult cases (including metabolic assembly, polymerising machinery, spliceosome, transport assembly), even manual inspection cannot easily reach a consensus, where literature/expert advice needs to be consulted. Thus it is desirable to concentrate human efforts on labelling more challenging cases in order to optimise the efficiency of Domchopping. This can be done by filtering the candidate structures algorithmically, or at least sorting them according the predicted task difficulty. Currently Domchop labels each manually chopped structrue with one of "hard","medium","easy", and we hope to use this dataset to test any proposed predictor of task difficulty.
+#### Motivation:
+During the practice of manual curation (Domchop), we realise the complexity of the chopping varies from case to case. In some cases the structure is completely unpacked (example needed) which supposedly can be rapidly detected using simple algorithms. In other words, the concept of "unpacked" is less ambiguous than the concept of "domain", and should be easier to evaluate algorithmically, based only on the PDB structure of a deposited domain. 
 
-Most of my coding efforts were, however, devoted to another filtering approach proposed by Dr.Natalie Dawson. The hypothesis is that normalised DOPE (Discrete Optimized Protein Energy), also known as nDOPE or zDOPE, should predict the protein-likeness of any given molecular structure, and flag up unpacked structures (destined to be easy cases) as less protein-like (higher nDOPE). Although I have been able to borrow existing modules from Modeller to calculate nDOPE for a given PDB structure, the output seems insensible in some cases: A single helix can have very low nDOPE, and well-packed structure sometimes give high nDOPE. On a closer inspection, we collected residue-specific nDOPE scores and found that nDOPE penalises exposed hydrophobic residues but not charged residues. The reason for two apparently similar structures to have different nDOPE scores is that the cartoon representation does not contain the hyrdophobicity information any more. Thus I suggest Domchop to color protein in nDOPE score or hydrophobicity score. We can also explore the possibility of using DOPE energy predict the assigned fold class to prevent spurious assignment. 
+#### Implementation:
+The packedness is expressed in a tuple ( atom_count, nbpair_count ) (see Figure), correpsonding to atom count and non-bonding interaction pair count. The non-bonding interaction pair is essentially a pair of atoms that is considered to be interacting with each other (precise criteria unknown yet, but we suspect this is distance-based. That is, if the atoms are close enough  ( < cutoff ), than the pair is recorded as a nbpair ). 
+
+The logic is that a packed structure should yield more non-bonding pair than an unpacked structure, provided that the total number of the atom is unchanged. (see figure) We then go on to test this hypothesis on different version of CATH ( v4.1.0/latest-release and production/putative/daily-release).
+
+There are several points worth noting: 
+
+1. The same algorithm may be performed ot different granularity (residue-wise or atom-wise). Currently hijacked an internal algorithm of Modeller which is atom-wise by default. 
+
+1. This "packedness" is not explicitly dependent on the residue type (while DOPE score does). This feature makes it superior to DOPE-score in conforming with our general principle in domain chopping. In Domchop, we often render the PDB structure using secondary structures only, without displaying any info about the residue. <br/>That is, we are not concerned with the hydrophobicity, polarity, or any physiochemical property of the residue. In contrast, DOPE score explicitly depends on the precise type of the residue and has certain preference on it. For example, exposed hydrophobic residues are heavily penalised while exposed hydrophilic residues are not. We conclude DOPE contains too much information than we need to describe "packedness"
+
+1. Also note CATH's classification is very dependent on secondary structure, for example Cathedral use secondary elements to speed up comparison.
+
+#### Abstraction:
+
+
+
+#### Maximise the utility of this approach: 
+1. Use packedness to test the structural consistency within a homologous superfamily. A good homsf should appear to be a unimodal distribution. Manual removal of any detected outliers.
+1. Explore the implication of the detected linearity between atom_count and nbpair_count. Make mega-plot including all s35's in a single go.
+1. Process the pairwise interaction differently. Currently we use a cutoff, but maybe we can do other things to better exploit the information contained. One possible application is to detect multi-chain domain, since this approach is dependent on structural only.
+
+
+#### Implementation:
+Most of my coding efforts were, devoted to another filtering approach proposed by Dr.Natalie Dawson. The hypothesis is that normalised DOPE (Discrete Optimized Protein Energy), also known as nDOPE or zDOPE, should predict the protein-likeness of any given molecular structure, and flag up unpacked structures (destined to be easy cases) as less protein-like (higher nDOPE). Although I have been able to borrow existing modules from Modeller to calculate nDOPE for a given PDB structure, the output seems insensible in some cases: A single helix can have very low nDOPE, and well-packed structure sometimes give high nDOPE. On a closer inspection, we collected residue-specific nDOPE scores and found that nDOPE penalises exposed hydrophobic residues but not charged residues. The reason for two apparently similar structures to have different nDOPE scores is that the cartoon representation does not contain the hyrdophobicity information any more. Thus I suggest Domchop to color protein in nDOPE score or hydrophobicity score. We can also explore the possibility of using DOPE energy predict the assigned fold class to prevent spurious assignment. 
+
+#### potential direction:
+Whereas in difficult cases (including metabolic assembly, polymerising machinery, spliceosome, transport assembly), even manual inspection cannot easily reach a consensus, where literature/expert advice needs to be consulted. Thus it is desirable to concentrate human efforts on labelling more challenging cases in order to optimise the efficiency of Domchopping. This can be done by filtering the candidate structures algorithmically, or at least sorting them according the predicted task difficulty. Currently Domchop labels each manually chopped structrue with one of "hard","medium","easy", and we hope to use this dataset to test any proposed predictor of task difficulty.
+
+
+
+### The reason that DOPE score is not useful for this purpose:
 
 -----
 <!-- ![1a02F00_nDOPE](./imgs/1a02F00_nDOPE2.png) -->
@@ -126,10 +157,10 @@ It is also desirable to pre-calculate the data for scatterplot, but how this sho
 The outlier detection is currently on a per-structure basis. We might want to calculate meta-statistics for ranking the purity of superfamily collection for easier navigation. This should be a statistics based on joint distribution of (domain_length,nbpair_count)
 
 * To do: 
-	* run this routine over production version of CATH.
-	* Devise tests for scatterplot
-	* Document the methodology
-	* Modularise the scatter-plot functionality.
+  * run this routine over production version of CATH.
+  * Devise tests for scatterplot
+  * Document the methodology
+  * Modularise the scatter-plot functionality.
 
 <a name="July-25" />
 
@@ -138,12 +169,12 @@ The outlier detection is currently on a per-structure basis. We might want to ca
 [top](#top)
 
 1. Fixed R-squared issue: 
-	the outputed covariance from `np.polyfit( xs,ys, 1,cov = True)` seems different from the covariance matrix of the raw sample , producecd by `np.cov(xs,ys)`. Use of the latter results in a more intuitive statistics that better describes the shape of the joint distribution.
-2. What is the best data I/O routine for my database?:<br/>	I am thinking about creating temporary table for experimental statistics. There are two types of stats ATM: 
-	1. Structure-based: that is, resulted from a PDB corresponding to a domain_id.
-	1. Superfamily-based: that is, meta-stats such as R_squared of the joint distribution of (seq_length , nbpair_count)
-Obviously it is very painful to make a full calculation when you are just experimenting with different receipes for your statistics, when you would need a framework as flexible as possible, and adjust to see whether the output is consistent and useful. <br />
-Once the experiment is finihsed, one would like to integrate this new statistics into the original database. This is best done without changing the original hierarchial database to prevent possible contamination. By keeping statistics to its own table, we can separate the storage of statistics from the storage of hierarchial relations.<br/>
-Strictly speaking, these "stats" only store secondary data derived from structure or superfamily, thus are more like a "cache" than some actual relation. Nevertheless, it seems a plausible way to implement a backend cache system.
-3. Actual implementation: <br/>
-First we need a function that generates a statistics based on a input object (a node or a domain). Associate the stat with a name like "nbpair_count" or "domain_length".
+  the outputed covariance from `np.polyfit( xs,ys, 1,cov = True)` seems different from the covariance matrix of the raw sample , producecd by `np.cov(xs,ys)`. Use of the latter results in a more intuitive statistics that better describes the shape of the joint distribution.
+  2. What is the best data I/O routine for my database?:<br/>I am thinking about creating temporary table for experimental statistics. There are two types of stats ATM: 
+  3. Structure-based: that is, resulted from a PDB corresponding to a domain_id.
+  4. Superfamily-based: that is, meta-stats such as R_squared of the joint distribution of (seq_length , nbpair_count)
+    Obviously it is very painful to make a full calculation when you are just experimenting with different receipes for your statistics, when you would need a framework as flexible as possible, and adjust to see whether the output is consistent and useful. <br />
+    Once the experiment is finihsed, one would like to integrate this new statistics into the original database. This is best done without changing the original hierarchial database to prevent possible contamination. By keeping statistics to its own table, we can separate the storage of statistics from the storage of hierarchial relations.<br/>
+    Strictly speaking, these "stats" only store secondary data derived from structure or superfamily, thus are more like a "cache" than some actual relation. Nevertheless, it seems a plausible way to implement a backend cache system.
+2. Actual implementation: <br/>
+  First we need a function that generates a statistics based on a input object (a node or a domain). Associate the stat with a name like "nbpair_count" or "domain_length".
