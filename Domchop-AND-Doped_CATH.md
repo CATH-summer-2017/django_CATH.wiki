@@ -17,7 +17,7 @@
 Introduction:
 Doped_CATH is a data browser aiming to provide rapid prototyping of data browsing. 
 
-Domchop
+Domchop<br />
 One of the major functionality of CATH is to chop newly acquired structures into separated domains to which an evolutionary relation may be assigned. This process is not yet fully automated due to the absence of an algorithmic definition of domain and the inherent subjectivity in structural domain. Nevertheless, manual curation has been very useful in making decisions for tricky cases where existing algorithms become unreliable. The manual curation process is implented on a perl-based platform called "Domchop"
 
 Report:
