@@ -6,7 +6,7 @@
 * [Notes 20 July: Lets abandon nDOPE and adopt DOPE](#July-20)
 * [Notes 24 July](#July-24)
 * [Notes 25 July](#July-25)
-* [The presentation slides](./interim.odp)
+* [Slides from 04 Aug](./interim.pdf)
 
 
 <a name="InterimReport" />
