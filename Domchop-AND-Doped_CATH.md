@@ -1,7 +1,5 @@
 <a name="top" />
 
-Notice: This page is deprecated and will not be updated any more. Please check [django_CATH.wiki](https://github.com/CATH-summer-2017/django_CATH/wiki/Domchop-AND-Doped_CATH) for any future update.
-
 # Table of Conetents
 * [Interim Report](#InterimReport)
 * [Notes 19 July](#July-19)
@@ -35,9 +33,9 @@ There are several points worth noting:
 
 1. The same algorithm may be performed ot different granularity (residue-wise or atom-wise). Currently hijacked an internal algorithm of Modeller which is atom-wise by default. 
 
-1. This "packedness" is not explicitly dependent on the residue type (while DOPE score does). This feature makes it superior to DOPE-score in conforming with our general principle in domain chopping. In Domchop, we often render the PDB structure using secondary structures only, without displaying any info about the residue. <br/>That is, we are not concerned with the hydrophobicity, polarity, or any physiochemical property of the residue. In contrast, DOPE score explicitly depends on the precise type of the residue and has certain preference on it. For example, exposed hydrophobic residues are heavily penalised while exposed hydrophilic residues are not. We conclude DOPE contains too much information than we need to describe "packedness"
+2. This "packedness" is not explicitly dependent on the residue type (while DOPE score does). This feature makes it superior to DOPE-score in conforming with our general principle in domain chopping. In Domchop, we often render the PDB structure using secondary structures only, without displaying any info about the residue. <br/>That is, we are not concerned with the hydrophobicity, polarity, or any physiochemical property of the residue. In contrast, DOPE score explicitly depends on the precise type of the residue and has certain preference on it. For example, exposed hydrophobic residues are heavily penalised while exposed hydrophilic residues are not. We conclude DOPE contains too much information than we need to describe "packedness"
 
-1. Also note CATH's classification is very dependent on secondary structure, for example Cathedral use secondary elements to speed up comparison.
+3. Also note CATH's classification is very dependent on secondary structure, for example Cathedral use secondary elements to speed up comparison.
 
 #### Abstraction:
 
@@ -45,9 +43,9 @@ There are several points worth noting:
 
 #### Maximise the utility of this approach: 
 1. Use packedness to test the structural consistency within a homologous superfamily. A good homsf should appear to be a unimodal distribution. Manual removal of any detected outliers.
-1. Explore the implication of the detected linearity between atom_count and nbpair_count. Make mega-plot including all s35's in a single go.
-1. Process the pairwise interaction differently. Currently we use a cutoff, but maybe we can do other things to better exploit the information contained. One possible application is to detect multi-chain domain, since this approach is dependent on structural only.
-1. The data browser itself is very useful to test any further hypothesis, and can be easily adapted for crosshits.
+2. Explore the implication of the detected linearity between atom_count and nbpair_count. Make mega-plot including all s35's in a single go.
+3. Process the pairwise interaction differently. Currently we use a cutoff, but maybe we can do other things to better exploit the information contained. One possible application is to detect multi-chain domain, since this approach is dependent on structural only.
+4. The data browser itself is very useful to test any further hypothesis, and can be easily adapted for crosshits.
 
 
 #### Implementation:
@@ -59,7 +57,7 @@ Tidy up the logic flow: make a good, complete story.
 
 1. What's the motivation? What was the noticed problem? Why is it problematic?
 
-1. What was the proposed solution? What operations were conducted? With which datasets?
+2. What was the proposed solution? What operations were conducted? With which datasets?
 
 
 
