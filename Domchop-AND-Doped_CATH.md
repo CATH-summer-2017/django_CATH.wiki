@@ -1,4 +1,5 @@
 <a name="top" />
+Notice: This page is deprecated and will not be updated any more. Please check [django_CATH.wiki](https://github.com/CATH-summer-2017/django_CATH/wiki/Domchop-AND-Doped_CATH) for any future update.
 
 # Table of Conetents
 * [Interim Report](#InterimReport)
