@@ -44,10 +44,24 @@ There are several points worth noting:
 1. Use packedness to test the structural consistency within a homologous superfamily. A good homsf should appear to be a unimodal distribution. Manual removal of any detected outliers.
 1. Explore the implication of the detected linearity between atom_count and nbpair_count. Make mega-plot including all s35's in a single go.
 1. Process the pairwise interaction differently. Currently we use a cutoff, but maybe we can do other things to better exploit the information contained. One possible application is to detect multi-chain domain, since this approach is dependent on structural only.
+1. The data browser itself is very useful to test any further hypothesis, and can be easily adapted for crosshits.
 
 
 #### Implementation:
 Most of my coding efforts were, devoted to another filtering approach proposed by Dr.Natalie Dawson. The hypothesis is that normalised DOPE (Discrete Optimized Protein Energy), also known as nDOPE or zDOPE, should predict the protein-likeness of any given molecular structure, and flag up unpacked structures (destined to be easy cases) as less protein-like (higher nDOPE). Although I have been able to borrow existing modules from Modeller to calculate nDOPE for a given PDB structure, the output seems insensible in some cases: A single helix can have very low nDOPE, and well-packed structure sometimes give high nDOPE. On a closer inspection, we collected residue-specific nDOPE scores and found that nDOPE penalises exposed hydrophobic residues but not charged residues. The reason for two apparently similar structures to have different nDOPE scores is that the cartoon representation does not contain the hyrdophobicity information any more. Thus I suggest Domchop to color protein in nDOPE score or hydrophobicity score. We can also explore the possibility of using DOPE energy predict the assigned fold class to prevent spurious assignment. 
+GF
+## To Do:
+
+Tidy up the logic flow: make a good, complete story.
+
+1. What's the motivation? What was the noticed problem? Why is it problematic?
+
+1. What was the proposed solution? What operations were conducted? With which datasets?
+
+
+
+
+
 
 #### potential direction:
 Whereas in difficult cases (including metabolic assembly, polymerising machinery, spliceosome, transport assembly), even manual inspection cannot easily reach a consensus, where literature/expert advice needs to be consulted. Thus it is desirable to concentrate human efforts on labelling more challenging cases in order to optimise the efficiency of Domchopping. This can be done by filtering the candidate structures algorithmically, or at least sorting them according the predicted task difficulty. Currently Domchop labels each manually chopped structrue with one of "hard","medium","easy", and we hope to use this dataset to test any proposed predictor of task difficulty.
