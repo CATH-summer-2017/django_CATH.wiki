@@ -1,12 +1,14 @@
 <a name="top" />
 
+Notice: This page is deprecated and will not be updated any more. Please check [django_CATH.wiki](https://github.com/CATH-summer-2017/django_CATH/wiki/Domchop-AND-Doped_CATH) for any future update.
+
 # Table of Conetents
 * [Interim Report](#InterimReport)
 * [Notes 19 July](#July-19)
 * [Notes 20 July: Lets abandon nDOPE and adopt DOPE](#July-20)
 * [Notes 24 July](#July-24)
 * [Notes 25 July](#July-25)
-* [The presentation slides](./interim.odp)
+* [Slides from 04 Aug](./interim.pdf)
 
 
 <a name="InterimReport" />
